@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ground.gd" id="1_gnd"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(2000, 4)
+
+[node name="Ground" type="Node2D"]
+position = Vector2(0, 380)
+script = ExtResource("1_gnd")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(0, 2)
+shape = SubResource("floor_shape")

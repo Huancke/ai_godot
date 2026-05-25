@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dino.gd" id="1_dino"]
+
+[sub_resource type="RectangleShape2D" id="dino_shape"]
+size = Vector2(36, 44)
+
+[node name="Dino" type="CharacterBody2D"]
+position = Vector2(100, 380)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_dino")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("dino_shape")

@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://bbjyte45ki41l"]
+
+[ext_resource type="Script" uid="uid://nec8n04l5em1" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://4jl0wobq5vep" path="res://scenes/dino.tscn" id="2_dino"]
+[ext_resource type="PackedScene" uid="uid://bpl1qkxfh2ptf" path="res://scenes/ground.tscn" id="3_ground"]
+[ext_resource type="Script" uid="uid://cp6s8kqlisii4" path="res://scripts/obstacle_spawner.gd" id="4_spawner"]
+[ext_resource type="Script" uid="uid://2xwu7hc7f5rr" path="res://scripts/clouds.gd" id="5_clouds"]
+[ext_resource type="Script" path="res://scripts/mountain_bg.gd" id="6_mountains"]
+[ext_resource type="Script" path="res://scripts/rain.gd" id="7_rain"]
+[ext_resource type="Script" path="res://scripts/lake.gd" id="8_lake"]
+[ext_resource type="Script" path="res://scripts/bgm_gen.gd" id="9_bgm"]
+
+[sub_resource type="LabelSettings" id="ls_score"]
+font_size = 18
+font_color = Color(0.325, 0.325, 0.325, 1)
+
+[sub_resource type="LabelSettings" id="ls_start"]
+font_size = 28
+font_color = Color(0.22, 0.22, 0.22, 1)
+
+[sub_resource type="LabelSettings" id="ls_go"]
+font_size = 26
+font_color = Color(0.25, 0.25, 0.25, 1)
+
+[sub_resource type="LabelSettings" id="ls_go_num"]
+font_size = 18
+font_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="LabelSettings" id="ls_restart"]
+font_size = 18
+font_color = Color(0.35, 0.35, 0.35, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="MountainBg" type="Node2D" parent="."]
+position = Vector2(0, 380)
+z_index = -10
+script = ExtResource("6_mountains")
+
+[node name="RainLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Rain" type="Node2D" parent="RainLayer"]
+script = ExtResource("7_rain")
+
+[node name="BGM" type="Node2D" parent="."]
+script = ExtResource("9_bgm")
+
+[node name="Lake" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("8_lake")
+
+[node name="Clouds" type="Node2D" parent="."]
+script = ExtResource("5_clouds")
+
+[node name="Dino" parent="." unique_id=951883396 instance=ExtResource("2_dino")]
+
+[node name="Ground" parent="." unique_id=458625299 instance=ExtResource("3_ground")]
+
+[node name="ObstacleSpawner" type="Node2D" parent="." unique_id=1097305485]
+script = ExtResource("4_spawner")
+
+[node name="UI" type="Control" parent="." unique_id=1155881908]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NightBg" type="ColorRect" parent="UI" unique_id=101116233]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.129, 0.129, 0.129, 1)
+
+[node name="Score" type="Label" parent="UI" unique_id=892348082]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_right = 200.0
+offset_bottom = 30.0
+grow_horizontal = 0
+text = "00000"
+label_settings = SubResource("ls_score")
+horizontal_alignment = 2
+
+[node name="HI" type="Label" parent="UI" unique_id=1876931631]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 500.0
+offset_right = 700.0
+offset_bottom = 30.0
+grow_horizontal = 0
+text = "HI 00000"
+label_settings = SubResource("ls_score")
+horizontal_alignment = 2
+
+[node name="StartLabel" type="Label" parent="UI" unique_id=907794803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -200.0
+offset_right = 350.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "按 空格键 开始游戏"
+label_settings = SubResource("ls_start")
+horizontal_alignment = 1
+
+[node name="GameOver" type="Control" parent="UI" unique_id=971142044]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -100.0
+offset_right = 180.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UI/GameOver" unique_id=1365746157]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 35.0
+text = "G A M E  O V E R"
+label_settings = SubResource("ls_go")
+horizontal_alignment = 1
+
+[node name="ScoreText" type="Label" parent="UI/GameOver" unique_id=1289770574]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 360.0
+offset_bottom = 67.0
+text = "00000"
+label_settings = SubResource("ls_go_num")
+horizontal_alignment = 1
+
+[node name="HI" type="Label" parent="UI/GameOver" unique_id=325713698]
+layout_mode = 0
+offset_top = 75.0
+offset_right = 360.0
+offset_bottom = 95.0
+text = "HI 00000"
+label_settings = SubResource("ls_go_num")
+horizontal_alignment = 1
+
+[node name="Restart" type="Label" parent="UI/GameOver" unique_id=1428734085]
+layout_mode = 0
+offset_top = 130.0
+offset_right = 360.0
+offset_bottom = 155.0
+text = "按 空格键 重新开始"
+label_settings = SubResource("ls_restart")
+horizontal_alignment = 1

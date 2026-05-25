@@ -1,0 +1,7 @@
+# Godot
+.godot/
+*.exe
+*.pck
+export_presets.cfg
+.godot/exported/
+.godot/export_credentials.cfg
